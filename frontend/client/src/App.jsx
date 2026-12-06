@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
@@ -43,14 +43,21 @@ const navigation = [
 
 const fallbackAmendments = [
   { name: "Rated head", original: "68 m", revised: "72 m", status: "Verified Match", type: "verified" },
-  { name: "Operating head range", original: "64â€“72 m", revised: "68â€“76 m", status: "Verified Match", type: "verified" },
-  { name: "Dosing capacity", original: "0â€“250 LPH", revised: "0â€“315 LPH", status: "Verified Match", type: "verified" },
+  { name: "Operating head range", original: "64–72 m", revised: "68–76 m", status: "Verified Match", type: "verified" },
+  { name: "Dosing capacity", original: "0–250 LPH", revised: "0–315 LPH", status: "Verified Match", type: "verified" },
   { name: "MBR Full Supply Level", original: "RL 312.00", revised: "RL 316.00", status: "Needs Review", type: "review" },
 ];
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
 function displayValue(value) {
   if (value === null || value === undefined || value === "") {
-    return "â€”";
+    return "Ã¢â‚¬â€";
   }
   return String(value);
 }
@@ -171,8 +178,8 @@ function App() {
   const amendments = analysisReport
     ? actualComparisons.map((item) => ({
         name: item.parameter || "Unnamed parameter",
-        original: item.original_value ?? "â€”",
-        revised: item.revised_value ?? "â€”",
+        original: item.original_value ?? "Ã¢â‚¬â€",
+        revised: item.revised_value ?? "Ã¢â‚¬â€",
         status: item.verification_status === "verified_match" ? "Verified Match" : "Needs Review",
         type: item.verification_status === "verified_match" ? "verified" : "review",
         reference: item.reference,
@@ -245,7 +252,7 @@ function App() {
         <section className="welcome-section">
           <div>
             <div className="eyebrow">TENDER INTELLIGENCE PLATFORM</div>
-            <h1>Good morning, Administrator</h1>
+            <h1>{getGreeting()}, Administrator</h1>
             <p>Your tender workspace at a glance. Review requirements, track amendments, and manage tender documents.</p>
           </div>
           <button className="primary-button" onClick={() => openPage("Documents")}>
@@ -260,7 +267,7 @@ function App() {
             <h3>45 MLD Water Treatment Plant</h3>
             <p>
               Tender No. DMC/WSSD/WTP-45/2026-27/14
-              <span className="banner-divider"> â€¢ </span>
+              <span className="banner-divider"> Ã¢â‚¬Â¢ </span>
               Devgarh Municipal Corporation
             </p>
           </div>
@@ -319,8 +326,8 @@ function App() {
               Showing {Math.min(amendments.length, 4)} of {analysisReport ? amendmentSummary?.total_amendments ?? amendments.length : 7} amendments
               <span>
                 {analysisReport
-                  ? `${amendmentSummary?.verified_matches ?? 0} verified Â· ${amendmentSummary?.needs_review ?? 0} need review`
-                  : "3 verified Â· 4 need review"}
+                  ? `${amendmentSummary?.verified_matches ?? 0} verified Ã‚· ${amendmentSummary?.needs_review ?? 0} need review`
+                  : "3 verified Ã‚· 4 need review"}
               </span>
             </div>
           </article>
@@ -371,15 +378,15 @@ function App() {
 
       <div className="stats-grid compact-stats">
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? boqItems.length : "â€”"}</div>
+          <div className="stat-value">{analysisReport ? boqItems.length : "Ã¢â‚¬â€"}</div>
           <div className="stat-label">Extracted items</div>
         </article>
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? Object.keys(analysisReport.boq_summary?.sections || {}).length : "â€”"}</div>
+          <div className="stat-value">{analysisReport ? Object.keys(analysisReport.boq_summary?.sections || {}).length : "Ã¢â‚¬â€"}</div>
           <div className="stat-label">BOQ sections</div>
         </article>
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? boqItems.filter((item) => item.rate !== null && item.rate !== undefined && item.rate !== "").length : "â€”"}</div>
+          <div className="stat-value">{analysisReport ? boqItems.filter((item) => item.rate !== null && item.rate !== undefined && item.rate !== "").length : "Ã¢â‚¬â€"}</div>
           <div className="stat-label">Items with rate values</div>
         </article>
       </div>
@@ -515,7 +522,7 @@ function App() {
             <tbody>
               {filteredAmendments.map((item, index) => (
                 <tr key={`${item.name}-${index}`}>
-                  <td>{item.reference || "â€”"}</td>
+                  <td>{item.reference || "Ã¢â‚¬â€"}</td>
                   <td className="parameter-name">{item.name}</td>
                   <td>{item.original}</td>
                   <td className="revised-value">{item.revised}</td>
@@ -774,7 +781,7 @@ function App() {
       </div>
       <article className="panel page-panel">
         <div className="panel-header"><div><h2>Workspace configuration</h2><p>Current application environment</p></div><Settings size={22} /></div>
-        <div className="settings-row"><div><strong>Application name</strong><p>TenderIQ â€” Intelligent Tender Analysis</p></div></div>
+        <div className="settings-row"><div><strong>Application name</strong><p>TenderIQ Ã¢â‚¬â€ Intelligent Tender Analysis</p></div></div>
         <div className="settings-row"><div><strong>Frontend framework</strong><p>React + Vite</p></div></div>
         <div className="settings-row"><div><strong>Backend framework</strong><p>FastAPI</p></div></div>
         <div className="settings-row"><div><strong>Workspace role</strong><p>Administrator</p></div></div>
@@ -793,7 +800,7 @@ function App() {
 
       <div className="admin-welcome panel">
         <div className="admin-avatar"><ShieldCheck size={27} /></div>
-        <div><div className="eyebrow">CURRENT PROFILE</div><h2>Administrator</h2><p>TenderIQ Workspace Â· Local profile</p></div>
+        <div><div className="eyebrow">CURRENT PROFILE</div><h2>Administrator</h2><p>TenderIQ Workspace Ã‚· Local profile</p></div>
       </div>
 
       <div className="admin-grid">
@@ -878,7 +885,7 @@ function App() {
         <div className="dashboard">
           <div className="page-transition" key={pageKey}>{pageRenderers[activePage]()}</div>
           <footer className="dashboard-footer">
-            <span>Â© 2026 TenderIQ. Intelligent Tender Analysis.</span>
+            <span>Ã‚© 2026 TenderIQ. Intelligent Tender Analysis.</span>
             <span>Powered by FastAPI + React</span>
           </footer>
         </div>
@@ -890,6 +897,8 @@ function App() {
 }
 
 export default App;
+
+
 
 
 
