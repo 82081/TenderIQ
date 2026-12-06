@@ -1,4 +1,4 @@
-import os
+﻿import os
 from datetime import datetime, timezone
 
 from fastapi import FastAPI
@@ -18,6 +18,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://tender-iq-rho.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],

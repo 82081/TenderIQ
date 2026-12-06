@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
@@ -322,14 +322,7 @@ function App() {
                 </tbody>
               </table>
             </div>
-            <div className="panel-footer">
-              Showing {Math.min(amendments.length, 4)} of {analysisReport ? amendmentSummary?.total_amendments ?? amendments.length : 7} amendments
-              <span>
-                {analysisReport
-                  ? `${amendmentSummary?.verified_matches ?? 0} verified Ã‚· ${amendmentSummary?.needs_review ?? 0} need review`
-                  : "3 verified Ã‚· 4 need review"}
-              </span>
-            </div>
+
           </article>
 
           <article className="panel review-panel">
@@ -897,11 +890,3 @@ function App() {
 }
 
 export default App;
-
-
-
-
-
-
-
-

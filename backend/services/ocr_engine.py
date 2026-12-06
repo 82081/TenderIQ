@@ -1,21 +1,21 @@
-
-from pathlib import Path
-
+﻿from pathlib import Path
+import shutil
 import pytesseract
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 
+# Detect Tesseract on Windows or Linux
+tesseract_path = shutil.which("tesseract")
 
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+if not tesseract_path:
+    windows_path = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    if windows_path.exists():
+        tesseract_path = str(windows_path)
+
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
 
 def extract_image_text(image_path: str) -> dict:
-    """
-    Extract text from images with orientation correction
-    and image preprocessing.
-    """
-
     path = Path(image_path)
 
     if not path.exists():
@@ -23,34 +23,21 @@ def extract_image_text(image_path: str) -> dict:
 
     try:
         with Image.open(path) as original:
-            image = ImageOps.exif_transpose(original)
-            image = image.convert("RGB")
+            image = ImageOps.exif_transpose(original).convert("RGB")
 
-            # Detect page orientation
             try:
-                osd = pytesseract.image_to_osd(
-                    image,
-                    config="--psm 0"
-                )
-
+                osd = pytesseract.image_to_osd(image, config="--psm 0")
                 rotation_line = next(
                     line for line in osd.splitlines()
                     if line.startswith("Rotate:")
                 )
-
                 rotation = int(rotation_line.split(":")[1].strip())
-
             except Exception:
                 rotation = 0
 
-            # Correct page orientation
             if rotation:
-                image = image.rotate(
-                    rotation,
-                    expand=True
-                )
+                image = image.rotate(rotation, expand=True)
 
-            # Improve image quality
             image = ImageOps.grayscale(image)
             image = ImageOps.autocontrast(image)
             image = image.resize(
@@ -60,7 +47,6 @@ def extract_image_text(image_path: str) -> dict:
             image = ImageEnhance.Contrast(image).enhance(1.5)
             image = image.filter(ImageFilter.SHARPEN)
 
-            # Extract text using page-layout analysis
             text = pytesseract.image_to_string(
                 image,
                 lang="eng",
