@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+.venv-*/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded and generated files
+uploads/
+output/
+logs/
+*.log
+
+# Frontend
+frontend/client/node_modules/
+frontend/client/dist/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+sample_data/
+
+# Backup files
+*.backup
+*_backup.*
