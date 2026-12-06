@@ -378,15 +378,15 @@ function App() {
 
       <div className="stats-grid compact-stats">
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? boqItems.length : "Ã¢â‚¬â€"}</div>
+          <div className="stat-value">{analysisReport ? boqItems.length : 0}</div>
           <div className="stat-label">Extracted items</div>
         </article>
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? Object.keys(analysisReport.boq_summary?.sections || {}).length : "Ã¢â‚¬â€"}</div>
+          <div className="stat-value">{analysisReport ? Object.keys(analysisReport.boq_summary?.sections || {}).length : 0}</div>
           <div className="stat-label">BOQ sections</div>
         </article>
         <article className="stat-card">
-          <div className="stat-value">{analysisReport ? boqItems.filter((item) => item.rate !== null && item.rate !== undefined && item.rate !== "").length : "Ã¢â‚¬â€"}</div>
+          <div className="stat-value">{analysisReport ? boqItems.filter((item) => item.rate !== null && item.rate !== undefined && item.rate !== "").length : 0}</div>
           <div className="stat-label">Items with rate values</div>
         </article>
       </div>
