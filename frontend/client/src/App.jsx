@@ -178,8 +178,8 @@ function App() {
   const amendments = analysisReport
     ? actualComparisons.map((item) => ({
         name: item.parameter || "Unnamed parameter",
-        original: item.original_value ?? "Ã¢â‚¬â€",
-        revised: item.revised_value ?? "Ã¢â‚¬â€",
+        original: item.original_value ?? "—",
+        revised: item.revised_value ?? "—",
         status: item.verification_status === "verified_match" ? "Verified Match" : "Needs Review",
         type: item.verification_status === "verified_match" ? "verified" : "review",
         reference: item.reference,
