@@ -5,6 +5,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.documents import router as documents_router
+from backend.database import Base, engine
+from backend.models import TenderAnalysis  # Register model in SQLAlchemy metadata
 
 app = FastAPI(
     title="TenderIQ API",
@@ -27,6 +29,11 @@ app.add_middleware(
 
 # Register API routes
 app.include_router(documents_router)
+
+
+@app.on_event("startup")
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")
